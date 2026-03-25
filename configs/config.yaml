@@ -1,0 +1,80 @@
+# ============================================================
+# Hand Gesture Recognition - Configuration
+# ============================================================
+
+# --- Data ---
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  num_classes: 10
+  gesture_classes:
+    - "thumbs_up"
+    - "thumbs_down"
+    - "peace"
+    - "open_palm"
+    - "fist"
+    - "point_up"
+    - "rock"
+    - "ok"
+    - "call_me"
+    - "one"
+  samples_per_class: 300
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  num_landmarks: 21
+  num_coords: 3  # x, y, z per landmark
+  input_dim: 63  # 21 * 3
+
+# --- Data Collection ---
+collection:
+  camera_id: 0
+  frame_width: 640
+  frame_height: 480
+  min_detection_confidence: 0.7
+  min_tracking_confidence: 0.5
+  samples_per_keypress: 1
+
+# --- CNN ---
+cnn:
+  hidden_dims: [128, 64, 32]
+  dropout: 0.3
+  learning_rate: 0.001
+  batch_size: 64
+  epochs: 50
+  patience: 10  # early stopping
+  scheduler_step: 15
+  scheduler_gamma: 0.1
+
+# --- SVM ---
+svm:
+  kernels: ["rbf", "linear"]
+  C_range: [0.1, 1, 10, 100]
+  gamma_range: ["scale", "auto"]
+  cv_folds: 5
+
+# --- GAN ---
+gan:
+  latent_dim: 100
+  hidden_dim: 256
+  learning_rate_g: 0.0002
+  learning_rate_d: 0.0002
+  beta1: 0.5
+  batch_size: 64
+  epochs: 200
+  num_synthetic_per_class: 200
+  label_smoothing: 0.1
+
+# --- PCA ---
+pca:
+  n_components_2d: 2
+  n_components_3d: 3
+  plot_tsne: true
+  tsne_perplexity: 30
+
+# --- Output ---
+output:
+  models_dir: "outputs/models"
+  plots_dir: "outputs/plots"
+  metrics_dir: "outputs/metrics"
